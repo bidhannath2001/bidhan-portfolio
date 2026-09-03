@@ -1,4 +1,4 @@
-const getTheme = () => localStorage.getItem('theme') || 'light';
+const getTheme = () => localStorage.getItem('theme') || 'dark';
 
 const applyTheme = (theme) => {
     if (theme === 'dark') {

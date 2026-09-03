@@ -13,7 +13,7 @@ import { initActiveNavLink } from "./features/activeNav.js";
 import { initConsoleMessage } from "./features/consoleMessage.js";
 import { initAccessibilityEnhancements } from "./features/accessibility.js";
 import { initPageLoadAnimation } from "./features/pageLoad.js";
-
+import { initProjects } from "./features/projects.js";
 async function boot() {
     // Load partial HTML first (so DOM elements exist for feature init)
     await loadIncludes();
@@ -24,6 +24,7 @@ async function boot() {
     initNavbarScrollEffect();
     initMobileMenu();
     initTypingEffect();
+    initProjects();
     initScrollReveal();
     initProjectFiltering();
     initContactFormValidation();
