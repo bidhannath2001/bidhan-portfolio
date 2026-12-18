@@ -1,5 +1,5 @@
 export function initConsoleMessage() {
-    console.log('%c👋 Welcome to my Portfolio!', 'font-size: 20px; color: #10b981; font-weight: bold;');
-    console.log('%cBuilt with HTML, Tailwind CSS, and vanilla JavaScript', 'font-size: 14px; color: #64748b;');
-    console.log('%cInterested in the code? Check out my GitHub!', 'font-size: 14px; color: #64748b;');
+    console.log("%c👋 Welcome to Inside My Developer World", "font-size:18px;color:#38bdf8;font-weight:bold;");
+    console.log("%cBuilt with semantic HTML, hand-written CSS and vanilla JavaScript modules — no framework, no tracking.", "font-size:12px;color:#94a3b8;");
+    console.log("%cInterested in the code? github.com/bidhannath2001", "font-size:12px;color:#94a3b8;");
 }

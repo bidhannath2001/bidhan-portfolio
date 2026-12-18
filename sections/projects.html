@@ -1,37 +1,19 @@
-<section id="projects" class="py-20 px-4 sm:px-6 lg:px-8 bg-slate-50 dark:bg-slate-800/50">
+<section id="projects" class="section" aria-labelledby="projects-title">
+    <div class="container-wide">
+        <header class="section-head reveal">
+            <p class="kicker"><span class="dot"></span>02 / projects/</p>
+            <h2 id="projects-title">Selected projects</h2>
+            <p class="lead">Mobile apps float in 3D, web apps open in the browser, experiments get bold colour. Swipe through every screen, or open a project for the full write-up.</p>
+        </header>
 
-    <div class="max-w-7xl mx-auto">
-        <div class="reveal-up text-center mb-12">
-            <p class="text-sm font-medium text-primary-600 dark:text-primary-400 mb-2 tracking-wider uppercase">My work
-            </p>
-            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-display font-bold text-slate-900 dark:text-white mb-6">
-                Projects</h2>
+        <div class="filters reveal" role="group" aria-label="Filter projects by category">
+            <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All Projects</button>
+            <button type="button" class="filter-btn" data-filter="flutter" aria-pressed="false">Flutter</button>
+            <button type="button" class="filter-btn" data-filter="web" aria-pressed="false">Web</button>
+            <button type="button" class="filter-btn" data-filter="ml" aria-pressed="false">ML</button>
+            <span class="filter-count mono" id="projects-count" aria-live="polite"></span>
         </div>
 
-        <!-- Filter Tabs -->
-        <div class="flex flex-wrap justify-center gap-3 mb-12">
-            <button class="filter-btn active px-6 py-2 rounded-full font-medium text-sm transition-all duration-300"
-                data-filter="all">
-                All Projects
-            </button>
-            <button class="filter-btn px-6 py-2 rounded-full font-medium text-sm transition-all duration-300"
-                data-filter="web">
-                Web
-            </button>
-            <button class="filter-btn px-6 py-2 rounded-full font-medium text-sm transition-all duration-300"
-                data-filter="flutter">
-                Flutter
-            </button>
-            <button class="filter-btn px-6 py-2 rounded-full font-medium text-sm transition-all duration-300"
-                data-filter="ml">
-                ML
-            </button>
-        </div>
-
-        <!-- Projects Grid -->
-        <div id="projects-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-
-        </div>
+        <div id="projects-grid" class="projects-bento"></div>
     </div>
 </section>
-

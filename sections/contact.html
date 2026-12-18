@@ -1,83 +1,21 @@
-<section id="contact" class="py-20 px-4 sm:px-6 lg:px-8 bg-slate-50 dark:bg-slate-800/50">
-    <div class="max-w-7xl mx-auto">
-        <div class="reveal-up text-center mb-16">
-            <p class="text-sm font-medium text-primary-600 dark:text-primary-400 mb-2 tracking-wider uppercase">Get in
-                touch</p>
-            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-display font-bold text-slate-900 dark:text-white mb-4">
-                Contact Me</h2>
-            <p class="text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">Have a project in mind or just want
-                to chat? Let's build something amazing together.</p>
-        </div>
-
-        <div class="flex justify-center">
-            <!-- Contact Info -->
-            <div class="reveal-up space-y-6">
-                <div
-                    class="p-6 bg-white dark:bg-slate-900 rounded-2xl shadow-lg border border-slate-100 dark:border-slate-700">
-                    <h3 class="text-xl font-display font-semibold text-slate-900 dark:text-white mb-6">Connect With Me
-                    </h3>
-
-                    <div class="space-y-4">
-                        <a href="mailto:your.email@example.com"
-                            class="flex items-center gap-4 p-4 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors group">
-                            <div
-                                class="w-12 h-12 rounded-lg bg-primary-100 dark:bg-primary-900/30 flex items-center justify-center group-hover:scale-110 transition-transform">
-                                <i class="fas fa-envelope text-xl text-primary-600 dark:text-primary-400"></i>
-                            </div>
-                            <div>
-                                <p class="text-sm text-slate-500 dark:text-slate-400">Email</p>
-                                <p class="font-medium text-slate-900 dark:text-white">bidhannath2001@gmail.com</p>
-                            </div>
-                        </a>
-
-                        <a href="https://github.com/bidhannath2001" target="_blank" rel="noopener noreferrer"
-                            class="flex items-center gap-4 p-4 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors group">
-                            <div
-                                class="w-12 h-12 rounded-lg bg-slate-900 dark:bg-slate-700 flex items-center justify-center group-hover:scale-110 transition-transform">
-                                <i class="fab fa-github text-xl text-white"></i>
-                            </div>
-                            <div>
-                                <p class="text-sm text-slate-500 dark:text-slate-400">GitHub</p>
-                                <p class="font-medium text-slate-900 dark:text-white">@bidhannath2001</p>
-                            </div>
-                        </a>
-
-                        <a href="https://linkedin.com/in/bidhan-nath-399b43239" target="_blank"
-                            rel="noopener noreferrer"
-                            class="flex items-center gap-4 p-4 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors group">
-                            <div
-                                class="w-12 h-12 rounded-lg bg-blue-600 flex items-center justify-center group-hover:scale-110 transition-transform">
-                                <i class="fab fa-linkedin-in text-xl text-white"></i>
-                            </div>
-                            <div>
-                                <p class="text-sm text-slate-500 dark:text-slate-400">LinkedIn</p>
-                                <p class="font-medium text-slate-900 dark:text-white">@bidhan-nath-399b43239</p>
-                            </div>
-                        </a>
-
-                        <a href="https://facebook.com/bidhannath2001" target="_blank" rel="noopener noreferrer"
-                            class="flex items-center gap-4 p-4 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors group">
-                            <div
-                                class="w-12 h-12 rounded-lg bg-blue-500 flex items-center justify-center group-hover:scale-110 transition-transform">
-                                <i class="fab fa-facebook-f text-xl text-white"></i>
-                            </div>
-                            <div>
-                                <p class="text-sm text-slate-500 dark:text-slate-400">Facebook</p>
-                                <p class="font-medium text-slate-900 dark:text-white">@bidhannath2001</p>
-                            </div>
-                        </a>
-                    </div>
+<section id="contact" class="section" aria-labelledby="contact-title">
+    <div class="container">
+        <div class="contact-card card glass reveal">
+            <div class="contact-glow" aria-hidden="true"></div>
+            <div class="contact-main">
+                <p class="kicker"><span class="dot"></span>07 / contact.md</p>
+                <h2 id="contact-title">Let's build something <span class="grad">amazing</span> together.</h2>
+                <p class="lead">Have a project in mind or just want to chat? My inbox is open.</p>
+                <div class="contact-actions">
+                    <a class="btn btn-primary" id="contact-mail" href="mailto:bidhannath2001@gmail.com?subject=Hello%20Bidhan">
+                        <i data-ui="mail"></i> bidhannath2001@gmail.com</a>
+                    <button type="button" class="btn btn-ghost" id="copy-email" data-email="bidhannath2001@gmail.com">
+                        <i data-ui="copy"></i><span>Copy email</span></button>
                 </div>
-
-                <!-- <div
-                    class="p-6 bg-gradient-to-br from-primary-500 to-primary-600 dark:from-primary-600 dark:to-primary-700 rounded-2xl shadow-lg">
-                    <h3 class="text-xl font-display font-semibold text-white mb-3">Let's Build Together</h3>
-                    <p class="text-white/90 text-sm">
-                        I'm always interested in hearing about new projects and opportunities. Whether you have a
-                        question or just want to say hi, I'll try my best to get back to you!
-                    </p>
-                </div> -->
+                <p class="sr-only" id="copy-status" role="status" aria-live="polite"></p>
             </div>
+
+            <ul class="contact-links" id="contact-links" aria-label="Profiles"></ul>
         </div>
     </div>
 </section>

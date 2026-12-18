@@ -1,26 +1,27 @@
+import { reducedMotion } from "../core/dom.js";
+import { closeMobileMenu } from "./mobileMenu.js";
+
+export function scrollToHash(hash, { push = true } = {}) {
+    if (!hash || hash.length < 2) return false;
+    let target;
+    try { target = document.getElementById(decodeURIComponent(hash.slice(1))); } catch { return false; }
+    if (!target) return false;
+    target.scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "start" });
+    if (push) history.replaceState(null, "", hash);
+    return true;
+}
+
+/** One delegated handler covers nav links, hero buttons, hero buttons and in-page links. */
 export function initSmoothScroll() {
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
+    document.addEventListener("click", (e) => {
+        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+        const link = e.target.closest('a[href^="#"]');
+        if (!link) return;
+        const hash = link.getAttribute("href");
+        if (hash === "#") return;
+        if (scrollToHash(hash)) {
             e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
-
-            if (target) {
-                const navbar = document.getElementById('navbar');
-                const navbarHeight = navbar ? navbar.offsetHeight : 0;
-                const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - navbarHeight;
-
-                window.scrollTo({
-                    top: targetPosition,
-                    behavior: 'smooth'
-                });
-
-                // Close mobile menu if open
-                const mobileMenu = document.getElementById('mobile-menu');
-                if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
-                    mobileMenu.classList.add('hidden');
-                    mobileMenu.classList.remove('show');
-                }
-            }
-        });
+            closeMobileMenu();
+        }
     });
 }

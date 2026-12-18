@@ -1,52 +1,41 @@
-<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-20">
-                <!-- Logo -->
-                <a href="#home" class="text-2xl font-display font-bold text-slate-900 dark:text-white hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
-                    <span class="relative">
-                        BidhanKN
-                        <span class="absolute -bottom-1 left-0 w-full h-0.5 bg-primary-600 dark:bg-primary-400 transform scale-x-0 group-hover:scale-x-100 transition-transform"></span>
-                    </span>
-                </a>
-                
-                <!-- Desktop Navigation -->
-                <div class="hidden md:flex items-center space-x-8">
-                    <a href="#home" class="nav-link text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Home</a>
-                    <a href="#about" class="nav-link text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">About</a>
-                    <a href="#skills" class="nav-link text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Skills</a>
-                    <a href="#projects" class="nav-link text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Projects</a>
-                    <a href="#credentials" class="nav-link text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Credentials</a>
-                    <a href="#contact" class="nav-link text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Contact</a>
-                    
-                    <!-- Dark Mode Toggle -->
-                    <button id="theme-toggle" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors" aria-label="Toggle dark mode">
-                        <i class="fas fa-moon dark:hidden text-slate-600"></i>
-                        <i class="fas fa-sun hidden dark:inline text-yellow-400"></i>
-                    </button>
-                </div>
-                
-                <!-- Mobile Menu Button & Theme Toggle -->
-                <div class="flex items-center space-x-3 md:hidden">
-                    <button id="theme-toggle-mobile" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800" aria-label="Toggle dark mode">
-                        <i class="fas fa-moon dark:hidden text-slate-600"></i>
-                        <i class="fas fa-sun hidden dark:inline text-yellow-400"></i>
-                    </button>
-                    <button id="mobile-menu-button" class="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Toggle menu">
-                        <i class="fas fa-bars text-xl"></i>
-                    </button>
-                </div>
-            </div>
+<header id="navbar" class="nav" data-state="top">
+    <div class="nav-inner glass">
+        <a href="#home" class="brand" aria-label="Bidhan Nath, back to top">
+            <span class="brand-mark" aria-hidden="true">BN</span>
+            <span class="brand-text">Bidhan<span>KN</span></span>
+        </a>
+
+        <nav class="nav-links" id="nav-links" aria-label="Primary">
+            <span class="nav-indicator" aria-hidden="true"></span>
+            <a class="nav-link" href="#home">Home</a>
+            <a class="nav-link" href="#projects">My Works</a>
+            <a class="nav-link" href="#skills">Skills</a>
+            <a class="nav-link" href="#competitive">CP</a>
+            <a class="nav-link" href="#research">Research</a>
+            <a class="nav-link" href="#credentials">Journey</a>
+            <a class="nav-link" href="#about">About</a>
+            <a class="nav-link" href="#contact">Contact</a>
+        </nav>
+
+        <div class="nav-actions">
+            <button id="theme-toggle" class="icon-btn theme-toggle" type="button" aria-label="Toggle light and dark theme">
+                <i data-ui="sun" class="i-sun"></i><i data-ui="moon" class="i-moon"></i>
+            </button>
+            <button id="mobile-menu-button" class="icon-btn nav-burger" type="button" aria-expanded="false"
+                aria-controls="mobile-menu" aria-label="Open menu">
+                <i data-ui="menu" class="i-open"></i><i data-ui="x" class="i-close" hidden></i>
+            </button>
         </div>
-        
-        <!-- Mobile Menu -->
-        <div id="mobile-menu" class="md:hidden hidden bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-700">
-            <div class="px-4 py-6 space-y-4">
-                <a href="#home" class="mobile-nav-link block text-base font-medium text-slate-600 dark:text-slate-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Home</a>
-                <a href="#about" class="mobile-nav-link block text-base font-medium text-slate-600 dark:text-slate-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">About</a>
-                <a href="#skills" class="mobile-nav-link block text-base font-medium text-slate-600 dark:text-slate-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Skills</a>
-                <a href="#projects" class="mobile-nav-link block text-base font-medium text-slate-600 dark:text-slate-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Projects</a>
-                <a href="#credentials" class="mobile-nav-link block text-base font-medium text-slate-600 dark:text-slate-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Credentials</a>
-                <a href="#contact" class="mobile-nav-link block text-base font-medium text-slate-600 dark:text-slate-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Contact</a>
-            </div>
-        </div>
+    </div>
+
+    <nav id="mobile-menu" class="mobile-menu glass" aria-label="Mobile" hidden>
+        <a href="#home">Home <span class="mono">00</span></a>
+        <a href="#projects">Projects <span class="mono">03</span></a>
+        <a href="#skills">Skills <span class="mono">02</span></a>
+        <a href="#competitive">CP<span class="mono">04</span></a>
+        <a href="#research">Research &amp; AI/ML <span class="mono">05</span></a>
+        <a href="#credentials">Education &amp; Achievements <span class="mono">06</span></a>
+        <a href="#about">About <span class="mono">01</span></a>
+        <a href="#contact">Contact <span class="mono">07</span></a>
     </nav>
+</header>

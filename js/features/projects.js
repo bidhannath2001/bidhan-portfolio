@@ -1,791 +1,486 @@
-const projects = [
-    {
-        title: "Prodify",
-        category: "flutter",
-        description:
-            "Prodify is a cross-platform Flutter productivity application designed to help students and professionals manage their daily workflow efficiently. It combines task management, habit tracking, study planning, Pomodoro focus sessions, analytics, and smart reminders into a single application.",
-        technologies: ["Flutter", "Dart", "Firebase"],
-        liveDemo: "https://github.com/bidhannath2001/prodify/releases/tag/v1.0.0",
-        github: "https://github.com/bidhannath2001/prodify",
-        images: [
-            "assets/images/prodify/1.jpeg",
-            "assets/images/prodify/2.jpeg",
-            "assets/images/prodify/3.jpeg",
-            "assets/images/prodify/4.jpeg",
-            "assets/images/prodify/5.jpeg",
-            "assets/images/prodify/6.jpeg",
-            "assets/images/prodify/7.jpeg",
-            "assets/images/prodify/8.jpeg",
-        ],
-    },
-
-    {
-        title: "ClassCentral",
-        category: "flutter",
-        description:
-            "Developed a cross-platform group study app with real-time chat, collaboration features, authentication, and backend integration, focusing on smooth UI and user experience.",
-        technologies: ["Flutter", "Dart", "Firebase"],
-        liveDemo: "",
-        github: "https://github.com/bidhannath2001/MAD_Project/tree/master",
-        images: [
-            "assets/images/classcentral/1.jpeg",
-            "assets/images/classcentral/2.jpeg",
-            "assets/images/classcentral/3.jpeg",
-            "assets/images/classcentral/4.jpeg",
-            "assets/images/classcentral/5.jpeg",
-            "assets/images/classcentral/6.jpeg",
-            "assets/images/classcentral/7.jpeg",
-            "assets/images/classcentral/8.jpeg",
-        ]
-    },
-
-    {
-        title: "CraftyBay",
-        category: "flutter",
-        description:
-            "Developed a cross-platform e-commerce mobile app using Flutter with REST API integration for products, authentication, and order management. Implemented secure login/signup, cart, checkout features, and designed a responsive, user-friendly UI.",
-        technologies: ["Flutter", "Dart", "Firebase", "REST API"],
-        liveDemo: "",
-        github: "https://github.com/bidhannath2001/crafty_bay"
-    },
-
-    {
-        title: "AI ChatBot",
-        category: "flutter",
-        description:
-            "Built an AI-powered chatbot application using Flutter and Provider for state management. Integrated LLM APIs to deliver real-time intelligent conversations with a clean, responsive, and scalable user interface.",
-        technologies: ["Flutter", "Dart", "OpenRouter API", "Provider"],
-        liveDemo: "",
-        github: "https://github.com/bidhannath2001/OSTAD-Flutter/tree/main/chatbot"
-    },
-
-    {
-        title: "E-Commerce (x10sion)",
-        category: "web",
-        description:
-            "Built a modern e-commerce website with shopping cart functionality and an admin dashboard for product and order management. This was my first university project, focused on learning full-stack development and real-world web application structure.",
-        technologies: ["HTML", "CSS", "JavaScript"],
-        liveDemo: "https://bidhannath2001.github.io/IP_Final_Project/",
-        github: "https://github.com/bidhannath2001/IP_Final_Project"
-    },
-
-    {
-        title: "Payroll Management",
-        category: "web",
-        description:
-            "Developed a full-stack Payroll Management System using Laravel 11 and MySQL to automate employee salary processing and management. Implemented employee records, salary calculation, attendance tracking, and role-based access control.",
-        technologies: ["Laravel 11", "MySQL", "HTML", "Bootstrap", "JavaScript"],
-        liveDemo: "",
-        github: "https://github.com/bidhannath2001/payroll_system"
-    },
-
-    {
-        title: "E-commerce",
-        category: "web",
-        description:
-            "Developed a full-stack e-commerce web application using PHP and MySQL with secure authentication, role-based access, and a responsive UI. Implemented product management, shopping cart, order processing, and user reviews.",
-        technologies: ["PHP", "MySQL", "HTML", "Bootstrap", "JavaScript"],
-        images: [
-            "assets/images/Ecommerce_web/home_page.JPG",
-            "assets/images/Ecommerce_web/Admin Dashboard.JPG",
-            "assets/images/Ecommerce_web/cart.JPG",
-            "assets/images/Ecommerce_web/categories.JPG",
-            "assets/images/Ecommerce_web/product add page.JPG",
-            "assets/images/Ecommerce_web/product showcasing.JPG",
-            "assets/images/Ecommerce_web/product with reviews.JPG",
-            "assets/images/Ecommerce_web/sold.JPG",
-            "assets/images/Ecommerce_web/profile.JPG",
-            "assets/images/Ecommerce_web/footer.JPG",
-            "assets/images/Ecommerce_web/login.JPG",
-            "assets/images/Ecommerce_web/signUp.JPG",
-        ],
-        liveDemo: "",
-        github: "https://github.com/bidhannath2001/Ecommerce_project"
-    },
-
-    {
-        title: "HandWritten to Text",
-        category: "ml",
-        description:
-            "Built a deep learning-based Handwritten Text Recognition system using Python and TensorFlow to convert handwritten text into digital format. Applied image preprocessing, trained and optimized the model to improve accuracy.",
-        technologies: ["Python", "TensorFlow", "Google Colab"],
-        liveDemo: "",
-        github: "#"
-    }
-];
-
+import { projects } from "../data/content.js";
+import { icon, ui, BRAND } from "../data/icons.js";
+import { $, $$, esc, hasLink, reducedMotion, canHover, rafThrottle, trapFocus } from "../core/dom.js";
+import { initScrollReveal } from "./scrollReveal.js";
 
 /* =========================================================
    Helpers
    ========================================================= */
+const TECH_ICON = {
+    Flutter: "flutter", Dart: "dart", Firebase: "firebase", "REST API": "code", "OpenRouter API": "code", Provider: "code",
+    HTML: "html5", JavaScript: "javascript", PHP: "php", "Laravel 11": "laravel", MySQL: "mysql", Bootstrap: "bootstrap",
+    Python: "python", TensorFlow: "tensorflow", "Google Colab": "colab",
+};
+const CATEGORY_LABEL = { flutter: "Flutter", web: "Web", ml: "ML" };
+const DEVICE_LABEL = { mobile: "Mobile app", web: "Web app", ml: "ML experiment" };
+const DEVICE_ICON = { mobile: "smartphone", web: "monitor", ml: "brain-circuit" };
+const KIND_ORDER = { mobile: 0, web: 1, brutal: 2 };
+const external = 'target="_blank" rel="noopener noreferrer"';
+const pad = (n) => String(n).padStart(2, "0");
 
-// A link is only valid when it is a non-empty string and not a "#" placeholder
-function hasLink(url) {
-    return typeof url === "string" && url.trim() !== "" && url.trim() !== "#";
-}
+const markIcon = (p) => {
+    const hit = p.technologies.map((t) => TECH_ICON[t]).find((k) => k && BRAND[k]);
+    return hit || (p.category === "ml" ? "tensorflow" : "flutter");
+};
+const demoLabel = (url) => (/github\.com\/.+\/releases/.test(url) ? "Release" : "Live demo");
 
+/* ---- screenshots -------------------------------------------------
+   Originals stay in assets/images/<Project>/. Optimised copies live in
+   <Project>/opt/*.webp (smaller + sharper than the old cropped previews). */
+const shots = (p) => p.images || [];
+const opt = (path) => {
+    const i = path.lastIndexOf("/");
+    return encodeURI(`${path.slice(0, i)}/opt/${path.slice(i + 1).replace(/\.[^.]+$/, ".webp")}`);
+};
+const fileName = (path) => decodeURI(path.split("/").pop());
+const extOf = (path) => (fileName(path).match(/\.([^.]+)$/)?.[1] || "png").toLowerCase();
+const humanize = (s) => { const t = s.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ").trim(); return t.charAt(0).toUpperCase() + t.slice(1); };
+const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
+
+/** mobile = portrait phone shots, web = landscape browser shots, brutal = no screenshots (case-study tile) */
+const kindOf = (p) => (shots(p).length ? (p.device === "web" ? "web" : "mobile") : "brutal");
+const captionOf = (p, i) => p.captions?.[i] || (p.device === "web" ? humanize(fileName(p.images[i])) : `Screen ${i + 1}`);
+const explorerName = (p, i) => (p.device === "web" ? fileName(p.images[i]) : `${pad(i + 1)}_${slug(captionOf(p, i))}.${extOf(p.images[i])}`);
 
 /* =========================================================
-   Project card
+   Gallery — one component, two device presentations
+   mobile → 3D phone coverflow (spatial)   web → browser window + terminal line
    ========================================================= */
+function galleryMarkup(p, { size = "tile", start = 0 } = {}) {
+    const imgs = shots(p);
+    const n = imgs.length;
+    const device = p.device === "web" ? "web" : "mobile";
+    const arrows = n > 1
+        ? `<button type="button" class="gal-nav prev" data-prev aria-label="Previous screenshot">${ui("chevron-left", { size: 18 })}</button>
+           <button type="button" class="gal-nav next" data-next aria-label="Next screenshot">${ui("chevron-right", { size: 18 })}</button>`
+        : "";
 
-function createProjectCard(project, projectIndex) {
-    const technologies = project.technologies
-        .map(
-            (tech) => `
-                <span class="px-3 py-1 bg-slate-100 dark:bg-slate-800
-                    text-slate-600 dark:text-slate-400 text-xs rounded-full">
-                    ${tech}
-                </span>
-            `
-        )
-        .join("");
-
-    const images = project.images || [];
-
-    // -----------------------------
-    // Project Preview / Image Slider
-    // -----------------------------
-
-    let preview;
-
-    if (images.length > 0) {
-        const imageSlides = images
-            .map(
-                (image, index) => `
-                    <img
-                        src="${image}"
-                        alt="${project.title} screenshot ${index + 1}"
-                        class="project-slide absolute inset-0 w-full h-full
-                            object-cover transition-opacity duration-500
-                            ${index === 0 ? "opacity-100" : "opacity-0"}"
-                        data-slide="${index}"
-                        loading="${index === 0 ? "eager" : "lazy"}"
-                    >
-                `
-            )
-            .join("");
-
-        const dots =
-            images.length > 1
-                ? images
-                    .map(
-                        (_, index) => `
-                            <button
-                                type="button"
-                                class="project-dot w-2.5 h-2.5 rounded-full
-                                    transition-all duration-300
-                                    ${index === 0
-                                ? "bg-white scale-125"
-                                : "bg-white/50"}"
-                                data-slide="${index}"
-                                aria-label="Show image ${index + 1}">
-                            </button>
-                        `
-                    )
-                    .join("")
-                : "";
-
-        const arrows =
-            images.length > 1
-                ? `
-                    <button
-                        type="button"
-                        class="project-prev absolute left-3 top-1/2
-                            -translate-y-1/2 w-9 h-9 rounded-full
-                            bg-black/40 hover:bg-black/60
-                            text-white flex items-center justify-center
-                            transition-all duration-300 backdrop-blur-sm
-                            z-10"
-                        aria-label="Previous image">
-                        <i class="fas fa-chevron-left text-sm"></i>
-                    </button>
-
-                    <button
-                        type="button"
-                        class="project-next absolute right-3 top-1/2
-                            -translate-y-1/2 w-9 h-9 rounded-full
-                            bg-black/40 hover:bg-black/60
-                            text-white flex items-center justify-center
-                            transition-all duration-300 backdrop-blur-sm
-                            z-10"
-                        aria-label="Next image">
-                        <i class="fas fa-chevron-right text-sm"></i>
-                    </button>
-                `
-                : "";
-
-        preview = `
-            <div
-                class="project-gallery group relative h-52 overflow-hidden
-                    bg-slate-100 dark:bg-slate-800 cursor-zoom-in"
-                data-project-index="${projectIndex}"
-                data-current-slide="0"
-                role="button"
-                tabindex="0"
-                aria-label="Open ${project.title} image viewer">
-
-                ${imageSlides}
-
-                <!-- Expand hint -->
-                <div
-                    class="absolute top-3 right-3 z-10 flex items-center
-                        gap-1.5 px-2.5 py-1 rounded-full bg-black/50
-                        text-white text-xs backdrop-blur-sm
-                        opacity-0 group-hover:opacity-100
-                        transition-opacity duration-300 pointer-events-none">
-                    <i class="fas fa-expand text-[10px]"></i>
-                    <span>View</span>
-                </div>
-
+    let body;
+    if (device === "mobile") {
+        const phones = imgs.map((im, i) => `
+            <button type="button" class="phone" data-i="${i}" aria-label="${esc(captionOf(p, i))}">
+                <img src="${opt(im)}" alt="${esc(`${p.title} — ${captionOf(p, i)}`)}" loading="lazy" decoding="async" draggable="false">
+            </button>`).join("");
+        body = `
+            <div class="gal-stage" tabindex="0" role="group" aria-roledescription="carousel" aria-label="${esc(p.title)} screenshots">
+                <div class="rig">${phones}</div>
                 ${arrows}
-
-                ${images.length > 1
-                ? `
-                            <div
-                                class="absolute bottom-3 left-1/2
-                                    -translate-x-1/2 flex items-center
-                                    gap-2 z-10">
-                                ${dots}
-                            </div>
-                        `
-                : ""
-            }
             </div>
-        `;
+            <div class="gal-foot mono"><span class="gal-cap" aria-live="polite"></span><span class="gal-cnt"></span></div>`;
     } else {
-        // Fallback when no image is available
-        preview = `
-            <div
-                class="h-52 bg-gradient-to-br from-primary-500
-                    to-primary-700 flex items-center justify-center">
-
-                <div class="text-center text-white">
-                    <i class="fas fa-code text-5xl mb-3 opacity-80"></i>
-
-                    <p class="text-sm font-medium opacity-90">
-                        Project Preview
-                    </p>
+        const slides = imgs.map((im, i) => `
+            <div class="b-slide" data-i="${i}">
+                <img class="bgimg" src="${opt(im)}" alt="" aria-hidden="true" loading="lazy" decoding="async">
+                <img class="fgimg" src="${opt(im)}" alt="${esc(`${p.title} — ${captionOf(p, i)}`)}" loading="lazy" decoding="async">
+            </div>`).join("");
+        body = `
+            <div class="browser">
+                <div class="b-bar mono">
+                    <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="b-url"><span class="b-lock">${ui("terminal", { size: 11 })}</span>localhost/<b class="gal-url"></b></span>
                 </div>
-            </div>
-        `;
+                <div class="b-view gal-stage" tabindex="0" role="group" aria-roledescription="carousel" aria-label="${esc(p.title)} screenshots">
+                    ${slides}
+                    ${arrows}
+                </div>
+                <div class="b-term mono"><span class="prompt">$</span><span>open</span><span class="gal-cap" aria-live="polite"></span><span class="gal-cnt"></span></div>
+            </div>`;
     }
 
-    // Buttons are rendered only when a real link exists
-    const liveDemoButton = hasLink(project.liveDemo)
-        ? `
-            <a
-                href="${project.liveDemo}"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="flex-1 flex items-center justify-center
-                    gap-2 px-4 py-2.5
-                    bg-primary-600 hover:bg-primary-700
-                    dark:bg-primary-500 dark:hover:bg-primary-600
-                    text-white text-sm font-medium rounded-lg
-                    transition-colors">
-
-                <i class="fas fa-external-link-alt"></i>
-                Live Demo
-            </a>
-        `
+    const thumbs = size === "modal" && n > 1
+        ? `<div class="gal-thumbs" role="group" aria-label="Choose screenshot">${imgs.map((im, i) =>
+            `<button type="button" data-thumb="${i}" aria-label="Show ${esc(captionOf(p, i))}"><img src="${opt(im)}" alt="" decoding="async"></button>`).join("")}</div>`
         : "";
 
-    const githubButton = hasLink(project.github)
-        ? `
-            <a
-                href="${project.github}"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="flex-1 flex items-center justify-center
-                    gap-2 px-4 py-2.5
-                    border-2 border-slate-300
-                    dark:border-slate-600
-                    text-slate-700 dark:text-slate-300
-                    text-sm font-medium rounded-lg
-                    hover:bg-slate-50 dark:hover:bg-slate-800
-                    transition-colors">
-
-                <i class="fab fa-github"></i>
-                GitHub
-            </a>
-        `
-        : "";
-
-    return `
-        <div
-            class="project-card reveal-up"
-            data-category="${project.category}">
-
-            <div
-                class="h-full flex flex-col bg-white dark:bg-slate-900
-                rounded-2xl overflow-hidden shadow-lg
-                hover:shadow-2xl transition-all duration-300
-                transform hover:-translate-y-2
-                border border-slate-100 dark:border-slate-700">
-
-                <!-- Project Gallery -->
-                ${preview}
-
-                <!-- Project Content -->
-                <div class="p-6 flex flex-col flex-1">
-
-                    <div
-                        class="flex items-start justify-between
-                            gap-4 mb-3">
-
-                        <h3
-                            class="text-xl font-display font-semibold
-                                text-slate-900 dark:text-white">
-
-                            ${project.title}
-
-                        </h3>
-
-                        <span
-                            class="shrink-0 px-3 py-1 text-xs
-                                font-medium rounded-full
-                                bg-primary-100 dark:bg-primary-900/30
-                                text-primary-600 dark:text-primary-400">
-
-                            ${project.category.toUpperCase()}
-
-                        </span>
-                    </div>
-
-                    <p class="text-justify text-slate-600 dark:text-slate-400
-                        mb-5 text-sm leading-6 line-clamp-5">
-                        ${project.description}
-                    </p>
-
-                    <div class="flex flex-wrap gap-2 mb-6">
-                        ${technologies}
-                    </div>
-
-                    <div class="flex gap-3 mt-auto">
-                        ${liveDemoButton}
-                        ${githubButton}
-                    </div>
-                </div>
-            </div>
-        </div>
-    `;
+    return `<div class="gal gal-${device} gal-${size}" data-device="${device}" data-count="${n}" data-current="${start}" style="--tone:${esc(p.accent || "#38bdf8")}">${body}${thumbs}</div>`;
 }
 
+function mountGallery(root, { p, onOpen, onChange, keys = true } = {}) {
+    const n = Number(root.dataset.count);
+    const device = root.dataset.device;
+    let cur = Math.min(Math.max(Number(root.dataset.current) || 0, 0), n - 1);
+    let lastSwipe = 0;
+
+    const stage = $(".gal-stage", root);
+    const phones = $$(".phone", root);
+    const slides = $$(".b-slide", root);
+    const thumbs = $$("[data-thumb]", root);
+    const cap = $(".gal-cap", root);
+    const cnt = $(".gal-cnt", root);
+    const url = $(".gal-url", root);
+
+    function render() {
+        root.dataset.current = String(cur);
+        if (device === "mobile") {
+            phones.forEach((el, i) => {
+                let d = i - cur;
+                if (d > n / 2) d -= n; else if (d < -n / 2) d += n;
+                el.style.setProperty("--p", String(Math.max(-2, Math.min(2, d))));
+                el.style.setProperty("--ap", String(Math.min(Math.abs(d), 2)));
+                el.dataset.pos = d === 0 ? "c" : d === -1 ? "l" : d === 1 ? "r" : "far";
+                el.tabIndex = -1;
+                el.setAttribute("aria-hidden", Math.abs(d) > 1 ? "true" : "false");
+                el.setAttribute("aria-current", d === 0 ? "true" : "false");
+            });
+        } else {
+            slides.forEach((s, i) => { s.classList.toggle("on", i === cur); s.setAttribute("aria-hidden", String(i !== cur)); });
+            if (url) url.textContent = slug(captionOf(p, cur));
+        }
+        if (cap) cap.textContent = device === "web" ? `"${captionOf(p, cur)}"` : captionOf(p, cur);
+        if (cnt) cnt.textContent = `${pad(cur + 1)}/${pad(n)}`;
+        thumbs.forEach((b, k) => {
+            const on = k === cur;
+            b.classList.toggle("on", on);
+            b.setAttribute("aria-current", String(on));
+            if (on) {
+                const box = b.parentElement;
+                box.scrollTo({ left: b.offsetLeft - (box.clientWidth - b.clientWidth) / 2, behavior: reducedMotion() ? "auto" : "smooth" });
+            }
+        });
+        onChange?.(cur);
+    }
+    const go = (i) => { cur = ((i % n) + n) % n; render(); };
+
+    root.addEventListener("click", (e) => {
+        if (performance.now() - lastSwipe < 350) return;               // ignore the click that ends a swipe
+        if (e.target.closest("[data-prev]")) return go(cur - 1);
+        if (e.target.closest("[data-next]")) return go(cur + 1);
+        const th = e.target.closest("[data-thumb]");
+        if (th) return go(Number(th.dataset.thumb));
+        const ph = e.target.closest(".phone");
+        if (ph) { const i = Number(ph.dataset.i); return i === cur ? onOpen?.(cur) : go(i); }
+        if (e.target.closest(".b-slide")) onOpen?.(cur);
+    });
+
+    if (n > 1 && stage) {
+        /* touch swipe */
+        let x0 = null;
+        stage.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse") x0 = e.clientX; });
+        stage.addEventListener("pointerup", (e) => {
+            if (x0 === null) return;
+            const dx = e.clientX - x0; x0 = null;
+            if (Math.abs(dx) > 45) { lastSwipe = performance.now(); go(cur + (dx < 0 ? 1 : -1)); }
+        });
+        stage.addEventListener("pointercancel", () => { x0 = null; });
+        if (keys) stage.addEventListener("keydown", (e) => {
+            if (e.key === "ArrowLeft") { e.preventDefault(); go(cur - 1); }
+            else if (e.key === "ArrowRight") { e.preventDefault(); go(cur + 1); }
+            else if (e.key === "Enter") { e.preventDefault(); onOpen?.(cur); }
+        });
+    }
+
+    /* spatial tilt: the whole phone rig leans toward the pointer */
+    if (device === "mobile" && canHover() && !reducedMotion()) {
+        const rig = $(".rig", root);
+        const move = rafThrottle((e) => {
+            const r = stage.getBoundingClientRect();
+            const x = (e.clientX - r.left) / r.width - 0.5;
+            const y = (e.clientY - r.top) / r.height - 0.5;
+            rig.style.setProperty("--ry", `${(x * 16).toFixed(2)}deg`);
+            rig.style.setProperty("--rx", `${(-y * 9).toFixed(2)}deg`);
+        });
+        stage.addEventListener("pointermove", move);
+        stage.addEventListener("pointerleave", () => { rig.style.setProperty("--ry", "0deg"); rig.style.setProperty("--rx", "0deg"); });
+    }
+
+    render();
+    return { go, get index() { return cur; } };
+}
+
+/* =========================================================
+   Tiles (bento)
+   ========================================================= */
+const techChips = (p) => p.technologies.map((t) => `<li class="chip">${TECH_ICON[t] ? icon(TECH_ICON[t]) : ""}${esc(t)}</li>`).join("");
+
+function actionsMarkup(p, index) {
+    const github = hasLink(p.github)
+        ? `<a class="nb-icon" href="${p.github}" ${external} aria-label="${esc(p.title)} on GitHub (opens in a new tab)" title="GitHub repository">${icon("github")}</a>` : "";
+    const demo = hasLink(p.liveDemo)
+        ? `<a class="nb-icon" href="${p.liveDemo}" ${external} aria-label="${esc(p.title)} — ${demoLabel(p.liveDemo)} (opens in a new tab)" title="${demoLabel(p.liveDemo)}">${ui("external-link", { size: 18 })}</a>` : "";
+    return `
+        <div class="t-actions">
+            <button type="button" class="nb-btn nb-primary" data-open="${index}" data-tab="overview">Details ${ui("arrow-right", { size: 15, cls: "ui-go" })}</button>
+            ${github}${demo}
+        </div>`;
+}
+
+/* Mobile + web projects: glass tile that hosts a device gallery */
+function galleryTile(p, index, kind) {
+    const n = shots(p).length;
+    return `
+        <article class="tile tile-${kind} ${p.featured ? "is-featured" : ""}" aria-label="${esc(p.title)}">
+            <div class="t-bg" aria-hidden="true"><i class="orb a"></i><i class="orb b"></i></div>
+            <header class="t-top mono">
+                <span class="t-path">~/projects/${esc(p.id)}</span>
+                <span class="t-type">${ui(DEVICE_ICON[kind], { size: 13 })}${DEVICE_LABEL[kind]}</span>
+            </header>
+            <div class="t-media">${galleryMarkup(p, { size: "tile" })}</div>
+            <div class="t-info">
+                <div class="pmeta mono"><span>${pad(index + 1)} / ${pad(projects.length)}</span><span>${n} screenshots</span></div>
+                <h3 class="ptitle">${esc(p.title)}</h3>
+                <p class="pdesc">${esc(p.description)}</p>
+                <ul class="ptech" aria-label="Technologies">${techChips(p)}</ul>
+                ${actionsMarkup(p, index)}
+            </div>
+        </article>`;
+}
+
+/* Projects without screenshots: neobrutalist case-study tile */
+function brutalTile(p, index) {
+    const type = p.device === "ml" ? "ml" : p.device === "web" ? "web" : "mobile";
+    return `
+        <article class="tile tile-brutal" aria-label="${esc(p.title)}">
+            
+            <div class="nb-main">
+                <h3 class="ptitle">${esc(p.title)}</h3>
+                <p class="pdesc">${esc(p.description)}</p>
+            </div>
+            <div class="nb-foot">
+                <ul class="ptech" aria-label="Technologies">${techChips(p)}</ul>
+                ${actionsMarkup(p, index)}
+            </div>
+        </article>`;
+}
+
+function itemMarkup(p, index, order) {
+    const kind = kindOf(p);
+    return `
+        <div class="bitem reveal ${p.featured ? "is-featured" : ""}" data-kind="${kind}" data-index="${index}" data-category="${esc(p.category)}" data-id="${esc(p.id)}"
+             style="--tone:${esc(p.accent || "#38bdf8")};--d:${Math.min(order, 5) * 70}ms">
+            ${kind === "brutal" ? brutalTile(p, index) : galleryTile(p, index, kind)}
+        </div>`;
+}
+
+/* =========================================================
+   Filter + bento reflow
+   ========================================================= */
+/** The small case-study tiles always fill their rows (3 per row desktop, 2 per row tablet). */
+function layoutBrutal(visible) {
+    const tiles = visible.filter((i) => i.dataset.kind === "brutal");
+    const n = tiles.length;
+    tiles.forEach((t, k) => {
+        const fromEnd = n - k;
+        const rem3 = n % 3;
+        t.dataset.span = rem3 === 1 && fromEnd === 1 ? "12" : rem3 === 2 && fromEnd <= 2 ? "6" : "4";
+        t.dataset.tspan = n % 2 === 1 && fromEnd === 1 ? "6" : "3";
+    });
+}
+
+function initFilters(grid) {
+    const buttons = $$(".filter-btn");
+    const items = $$(".bitem", grid);
+    const count = $("#projects-count");
+    const apply = (filter) => {
+        const match = (item) => filter === "all" || item.dataset.category === filter;
+        const visible = items.filter(match);
+        layoutBrutal(visible);
+        items.forEach((item) => {
+            clearTimeout(item._t);
+            if (match(item)) {
+                item.hidden = false;
+                item.classList.add("active");
+                requestAnimationFrame(() => item.classList.remove("is-out"));
+            } else {
+                item.classList.add("is-out");
+                item._t = setTimeout(() => { item.hidden = true; }, reducedMotion() ? 0 : 280);
+            }
+        });
+        if (count) count.innerHTML = `<span class="prompt">$</span> ls projects/ --type=${esc(filter)} <span class="arrow">→</span> ${visible.length} ${visible.length === 1 ? "item" : "items"}<span class="caret" aria-hidden="true"></span>`;
+    };
+    buttons.forEach((btn) => btn.addEventListener("click", () => {
+        buttons.forEach((b) => { const on = b === btn; b.classList.toggle("active", on); b.setAttribute("aria-pressed", String(on)); });
+        apply(btn.dataset.filter);
+    }));
+    apply("all");
+}
+
+/* =========================================================
+   IDE-style project window
+   ========================================================= */
+function buildIde() {
+    document.getElementById("project-modal")?.remove();
+    const root = document.createElement("div");
+    root.id = "project-modal";
+    root.className = "ide-backdrop";
+    root.hidden = true;
+    root.setAttribute("role", "dialog");
+    root.setAttribute("aria-modal", "true");
+    root.setAttribute("aria-labelledby", "ide-title");
+    root.innerHTML = `
+        <div class="ide" tabindex="-1">
+            <div class="ide-titlebar">
+                <span class="ide-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="ide-title" id="ide-title"></span>
+                <button type="button" class="ide-close" aria-label="Close project window">${ui("x", { size: 18 })}</button>
+            </div>
+            <div class="ide-body">
+                <aside class="ide-explorer" aria-label="Project files">
+                    <p class="ide-label">EXPLORER</p>
+                    <div class="ide-files"></div>
+                </aside>
+                <div class="ide-main">
+                    <div class="ide-tabs" role="tablist" aria-label="Project views"></div>
+                    <div class="ide-panes"></div>
+                </div>
+            </div>
+            <div class="ide-status"></div>
+        </div>`;
+    document.body.appendChild(root);
+    return root;
+}
+
+function codeLines(lines) {
+    return `<div class="code">${lines.map((l, i) => `<div class="cl"><span class="n" aria-hidden="true">${i + 1}</span><span class="c">${l || "&nbsp;"}</span></div>`).join("")}</div>`;
+}
+
+function initProjectWindow() {
+    const modal = buildIde();
+    const ide = $(".ide", modal);
+    const titleEl = $("#ide-title", modal);
+    const filesEl = $(".ide-files", modal);
+    const tabsEl = $(".ide-tabs", modal);
+    const panesEl = $(".ide-panes", modal);
+    const statusEl = $(".ide-status", modal);
+    let project = null, tab = "overview", gal = null, lastFocus = null, releaseTrap = null;
+
+    const sentences = (text) => text.match(/[^.!?]+[.!?]+(\s|$)|[^.!?]+$/g)?.map((s) => s.trim()) || [text];
+
+    const paneOverview = () => {
+        const lines = [
+            `<span class="h"># ${esc(project.title)}</span>`,
+            `<span class="m">&gt; ${esc(project.technologies.join(" · "))}</span>`,
+            "",
+            ...sentences(project.description).map((s) => `<span class="t">${esc(s)}</span>`),
+            "",
+            `<span class="h">## Links</span>`,
+            hasLink(project.github) ? `<span class="m">- source:</span> <a class="str" href="${project.github}" ${external}>${esc(project.github.replace(/^https?:\/\//, ""))}</a>` : `<span class="m">- source: not public</span>`,
+            hasLink(project.liveDemo) ? `<span class="m">- ${demoLabel(project.liveDemo).toLowerCase()}:</span> <a class="str" href="${project.liveDemo}" ${external}>${esc(project.liveDemo.replace(/^https?:\/\//, ""))}</a>` : "",
+        ].filter((l, i, a) => !(l === "" && a[i - 1] === ""));
+        return codeLines(lines);
+    };
+    const paneStack = () => codeLines([
+        `<span class="key">project</span>: <span class="str">${esc(project.title)}</span>`,
+        `<span class="key">category</span>: <span class="str">${esc(project.category)}</span>`,
+        `<span class="key">device</span>: <span class="str">${esc(project.device || "—")}</span>`,
+        `<span class="key">technologies</span>:`,
+        ...project.technologies.map((t) => `  <span class="dash">-</span> <span class="str">${esc(t)}</span>`),
+        `<span class="key">screenshots</span>: <span class="str">${shots(project).length}</span>`,
+    ]);
+
+    const syncExplorer = (i) => $$("[data-shot-file]", filesEl).forEach((b, k) => {
+        const on = k === i;
+        b.classList.toggle("on", on);
+        if (on && tab === "screenshots") b.scrollIntoView({ block: "nearest" });
+    });
+
+    function setTab(name) {
+        tab = name;
+        $$(".ide-tab", tabsEl).forEach((t) => { const on = t.dataset.tab === name; t.classList.toggle("on", on); t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1; });
+        $$(".ide-file[data-tab]", filesEl).forEach((f) => f.classList.toggle("on", f.dataset.tab === name));
+        $$(".ide-pane", panesEl).forEach((p) => { p.hidden = p.dataset.pane !== name; });
+        if (!(name === "screenshots")) $$("[data-shot-file]", filesEl).forEach((b) => b.classList.remove("on"));
+        else if (gal) syncExplorer(gal.index);
+    }
+
+    function open(index, startTab = "overview", startShot = 0) {
+        project = projects[index];
+        if (!project) return;
+        const hasShots = shots(project).length > 0;
+        tab = hasShots || startTab !== "screenshots" ? startTab : "overview";
+        lastFocus = document.activeElement;
+
+        titleEl.textContent = `${project.id} — Portfolio IDE`;
+        const files = [
+            { tab: "overview", name: "README.md", ico: "file-text" },
+            { tab: "stack", name: "stack.yml", ico: "layers" },
+            ...(hasShots ? [{ tab: "screenshots", name: `screenshots/`, ico: "folder" }] : []),
+        ];
+        /* explorer: README, stack, and the screenshots folder with every file listed beneath it */
+        filesEl.innerHTML = files.map((f) => {
+            const row = `<button type="button" class="ide-file" data-tab="${f.tab}">${ui(f.ico, { size: 15 })}<span>${f.name}</span></button>`;
+            if (f.tab !== "screenshots") return row;
+            return row + shots(project).map((_, i) =>
+                `<button type="button" class="ide-file sub" data-shot-file="${i}">${ui("image", { size: 13 })}<span>${esc(explorerName(project, i))}</span></button>`).join("");
+        }).join("");
+        tabsEl.innerHTML = files.map((f) => `<button type="button" class="ide-tab" role="tab" id="ide-tab-${f.tab}" aria-controls="ide-pane-${f.tab}" data-tab="${f.tab}">${ui(f.tab === "screenshots" ? "image" : f.ico, { size: 14 })}${f.tab === "screenshots" ? "screenshots" : f.name}</button>`).join("");
+        panesEl.innerHTML = files.map((f) => {
+            const body = f.tab === "overview" ? paneOverview() : f.tab === "stack" ? paneStack() : galleryMarkup(project, { size: "modal", start: startShot });
+            return `<div class="ide-pane" role="tabpanel" id="ide-pane-${f.tab}" aria-labelledby="ide-tab-${f.tab}" data-pane="${f.tab}" hidden>${body}</div>`;
+        }).join("");
+        const galRoot = $(".gal", panesEl);
+        gal = galRoot ? mountGallery(galRoot, { p: project, keys: false, onChange: (i) => syncExplorer(i) }) : null;
+
+        statusEl.innerHTML = `
+            <span>${ui("folder", { size: 14 })}~/projects/${esc(project.id)}</span>
+            <span>${esc(CATEGORY_LABEL[project.category] || project.category)}</span>
+            <span class="sp"></span>
+            ${hasLink(project.github) ? `<a href="${project.github}" ${external}>${icon("github", { size: 14 })}GitHub</a>` : ""}
+            ${hasLink(project.liveDemo) ? `<a href="${project.liveDemo}" ${external}>${ui("external-link", { size: 14 })}${demoLabel(project.liveDemo)}</a>` : ""}`;
+
+        modal.hidden = false;
+        const sbw = window.innerWidth - document.documentElement.clientWidth;
+        document.body.style.paddingRight = sbw ? `${sbw}px` : "";
+        document.body.classList.add("modal-open");
+        setTab(tab);
+        requestAnimationFrame(() => modal.classList.add("open"));
+        releaseTrap?.();
+        releaseTrap = trapFocus(ide);
+        $(".ide-close", modal).focus();
+    }
+
+    function close() {
+        if (modal.hidden) return;
+        modal.classList.remove("open");
+        const finish = () => {
+            modal.hidden = true;
+            document.body.classList.remove("modal-open");
+            document.body.style.paddingRight = "";
+            releaseTrap?.(); releaseTrap = null;
+            project = null; gal = null;
+            lastFocus?.focus?.();
+        };
+        reducedMotion() ? finish() : setTimeout(finish, 320);
+    }
+
+    $(".ide-close", modal).addEventListener("click", close);
+    modal.addEventListener("click", (e) => {
+        if (e.target === modal) return close();
+        const shotFile = e.target.closest("[data-shot-file]");
+        if (shotFile && gal) { setTab("screenshots"); gal.go(Number(shotFile.dataset.shotFile)); return; }
+        const t = e.target.closest("[data-tab]");
+        if (t && modal.contains(t)) setTab(t.dataset.tab);
+    });
+    document.addEventListener("keydown", (e) => {
+        if (modal.hidden || !project) return;
+        if (e.key === "Escape") { e.preventDefault(); close(); }
+        else if (tab === "screenshots" && gal && e.key === "ArrowLeft") gal.go(gal.index - 1);
+        else if (tab === "screenshots" && gal && e.key === "ArrowRight") gal.go(gal.index + 1);
+    });
+
+    return { open };
+}
 
 /* =========================================================
    Init
    ========================================================= */
-
 export function initProjects() {
-    const projectsGrid = document.getElementById("projects-grid");
+    const grid = $("#projects-grid");
+    if (!grid) return;
 
-    if (!projectsGrid) return;
+    const order = projects.map((p, index) => ({ p, index })).sort((a, b) => KIND_ORDER[kindOf(a.p)] - KIND_ORDER[kindOf(b.p)] || a.index - b.index);
+    grid.innerHTML = order.map(({ p, index }, k) => itemMarkup(p, index, k)).join("");
 
-    projectsGrid.innerHTML = projects
-        .map((project, index) => createProjectCard(project, index))
-        .join("");
+    const win = initProjectWindow();
 
-    initProjectGalleries();
-    initProjectModal(projectsGrid);
-}
-
-
-/* =========================================================
-   Inline card slider
-   ========================================================= */
-
-function initProjectGalleries() {
-    const galleries = document.querySelectorAll(".project-gallery");
-
-    galleries.forEach((gallery) => {
-        const slides = gallery.querySelectorAll(".project-slide");
-        const dots = gallery.querySelectorAll(".project-dot");
-
-        const prevButton = gallery.querySelector(".project-prev");
-        const nextButton = gallery.querySelector(".project-next");
-
-        if (slides.length <= 1) return;
-
-        let currentSlide = 0;
-
-        function showSlide(index) {
-            currentSlide =
-                (index + slides.length) % slides.length;
-
-            // Keep the current slide in the DOM so the modal opens on it
-            gallery.dataset.currentSlide = String(currentSlide);
-
-            slides.forEach((slide, i) => {
-                slide.classList.toggle(
-                    "opacity-100",
-                    i === currentSlide
-                );
-
-                slide.classList.toggle(
-                    "opacity-0",
-                    i !== currentSlide
-                );
-            });
-
-            dots.forEach((dot, i) => {
-                dot.classList.toggle(
-                    "bg-white",
-                    i === currentSlide
-                );
-
-                dot.classList.toggle(
-                    "bg-white/50",
-                    i !== currentSlide
-                );
-
-                dot.classList.toggle(
-                    "scale-125",
-                    i === currentSlide
-                );
-            });
-        }
-
-        // stopPropagation prevents these controls from opening the modal
-        prevButton?.addEventListener("click", (event) => {
-            event.stopPropagation();
-            showSlide(currentSlide - 1);
-        });
-
-        nextButton?.addEventListener("click", (event) => {
-            event.stopPropagation();
-            showSlide(currentSlide + 1);
-        });
-
-        dots.forEach((dot, index) => {
-            dot.addEventListener("click", (event) => {
-                event.stopPropagation();
-                showSlide(index);
-            });
-        });
+    $$(".gal", grid).forEach((root) => {
+        const index = Number(root.closest(".bitem").dataset.index);
+        mountGallery(root, { p: projects[index], onOpen: (shot) => win.open(index, "screenshots", shot) });
     });
-}
-
-
-/* =========================================================
-   Image modal
-   ========================================================= */
-
-function initProjectModal(projectsGrid) {
-    // Avoid creating duplicate modals if initProjects() runs twice
-    document.getElementById("project-modal")?.remove();
-
-    const modal = document.createElement("div");
-    modal.id = "project-modal";
-    modal.setAttribute("role", "dialog");
-    modal.setAttribute("aria-modal", "true");
-    modal.setAttribute("aria-labelledby", "project-modal-title");
-    modal.className = `
-        hidden fixed inset-0 z-[100] items-center justify-center
-        p-4 sm:p-6 bg-slate-950/80 backdrop-blur-sm
-        opacity-0 transition-opacity duration-300
-    `;
-
-    modal.innerHTML = `
-        <div
-            class="project-modal-panel w-full max-w-5xl max-h-[92vh]
-                flex flex-col bg-white dark:bg-slate-900
-                rounded-2xl shadow-2xl overflow-hidden
-                border border-slate-200 dark:border-slate-700
-                scale-95 transition-transform duration-300">
-
-            <!-- Header -->
-            <div
-                class="flex items-center justify-between gap-4
-                    px-5 py-4 border-b border-slate-200
-                    dark:border-slate-700">
-
-                <div class="min-w-0">
-                    <h3
-                        id="project-modal-title"
-                        class="text-lg font-display font-semibold truncate
-                            text-slate-900 dark:text-white">
-                    </h3>
-                    <p
-                        id="project-modal-counter"
-                        class="text-xs text-slate-500 dark:text-slate-400">
-                    </p>
-                </div>
-
-                <button
-                    type="button"
-                    id="project-modal-close"
-                    class="shrink-0 w-9 h-9 rounded-full flex items-center
-                        justify-center text-slate-600 dark:text-slate-300
-                        hover:bg-slate-100 dark:hover:bg-slate-800
-                        transition-colors"
-                    aria-label="Close image viewer">
-                    <i class="fas fa-times"></i>
-                </button>
-            </div>
-
-            <!-- Main image -->
-            <div
-                class="relative flex-1 min-h-0 flex items-center
-                    justify-center bg-slate-100 dark:bg-slate-950">
-
-                <img
-                    id="project-modal-image"
-                    src=""
-                    alt=""
-                    class="max-w-full max-h-[62vh] object-contain
-                        select-none transition-opacity duration-200">
-
-                <button
-                    type="button"
-                    id="project-modal-prev"
-                    class="absolute left-3 top-1/2 -translate-y-1/2
-                        w-11 h-11 rounded-full bg-black/45
-                        hover:bg-black/70 text-white flex items-center
-                        justify-center backdrop-blur-sm transition-colors"
-                    aria-label="Previous image">
-                    <i class="fas fa-chevron-left"></i>
-                </button>
-
-                <button
-                    type="button"
-                    id="project-modal-next"
-                    class="absolute right-3 top-1/2 -translate-y-1/2
-                        w-11 h-11 rounded-full bg-black/45
-                        hover:bg-black/70 text-white flex items-center
-                        justify-center backdrop-blur-sm transition-colors"
-                    aria-label="Next image">
-                    <i class="fas fa-chevron-right"></i>
-                </button>
-            </div>
-
-            <!-- Thumbnails -->
-            <div
-                id="project-modal-thumbs"
-                class="flex gap-2 px-4 py-3 overflow-x-auto
-                    border-t border-slate-200 dark:border-slate-700">
-            </div>
-        </div>
-    `;
-
-    document.body.appendChild(modal);
-
-    const panel = modal.querySelector(".project-modal-panel");
-    const titleEl = modal.querySelector("#project-modal-title");
-    const counterEl = modal.querySelector("#project-modal-counter");
-    const imageEl = modal.querySelector("#project-modal-image");
-    const thumbsEl = modal.querySelector("#project-modal-thumbs");
-    const closeButton = modal.querySelector("#project-modal-close");
-    const prevButton = modal.querySelector("#project-modal-prev");
-    const nextButton = modal.querySelector("#project-modal-next");
-
-    let activeProject = null;
-    let activeIndex = 0;
-    let lastFocusedElement = null;
-
-    function renderThumbs() {
-        const images = activeProject.images;
-
-        thumbsEl.innerHTML = images
-            .map(
-                (image, index) => `
-                    <button
-                        type="button"
-                        class="project-modal-thumb shrink-0 w-20 h-14
-                            rounded-lg overflow-hidden border-2
-                            transition-all duration-200"
-                        data-index="${index}"
-                        aria-label="Show image ${index + 1}">
-                        <img
-                            src="${image}"
-                            alt=""
-                            loading="lazy"
-                            class="w-full h-full object-cover">
-                    </button>
-                `
-            )
-            .join("");
-    }
-
-    function updateThumbs() {
-        thumbsEl
-            .querySelectorAll(".project-modal-thumb")
-            .forEach((thumb, i) => {
-                const isActive = i === activeIndex;
-
-                thumb.classList.toggle("border-primary-500", isActive);
-                thumb.classList.toggle("opacity-100", isActive);
-                thumb.classList.toggle("border-transparent", !isActive);
-                thumb.classList.toggle("opacity-60", !isActive);
-
-                if (isActive) {
-                    thumb.scrollIntoView({
-                        block: "nearest",
-                        inline: "center",
-                        behavior: "smooth",
-                    });
-                }
-            });
-    }
-
-    function showImage(index) {
-        const images = activeProject.images;
-
-        activeIndex = (index + images.length) % images.length;
-
-        imageEl.style.opacity = "0";
-
-        // Swap the source after the quick fade-out for a smoother change
-        setTimeout(() => {
-            imageEl.src = images[activeIndex];
-            imageEl.alt = `${activeProject.title} screenshot ${activeIndex + 1}`;
-            imageEl.style.opacity = "1";
-        }, 120);
-
-        counterEl.textContent = `Image ${activeIndex + 1} of ${images.length}`;
-
-        const multiple = images.length > 1;
-        prevButton.classList.toggle("hidden", !multiple);
-        nextButton.classList.toggle("hidden", !multiple);
-
-        updateThumbs();
-    }
-
-    function openModal(projectIndex, startIndex = 0) {
-        const project = projects[projectIndex];
-
-        if (!project || !project.images || project.images.length === 0) return;
-
-        activeProject = project;
-        lastFocusedElement = document.activeElement;
-
-        titleEl.textContent = project.title;
-        renderThumbs();
-
-        // Show the first image immediately (no fade delay on open)
-        activeIndex = startIndex;
-        imageEl.src = project.images[activeIndex];
-        imageEl.alt = `${project.title} screenshot ${activeIndex + 1}`;
-        imageEl.style.opacity = "1";
-        counterEl.textContent = `Image ${activeIndex + 1} of ${project.images.length}`;
-
-        const multiple = project.images.length > 1;
-        prevButton.classList.toggle("hidden", !multiple);
-        nextButton.classList.toggle("hidden", !multiple);
-        thumbsEl.classList.toggle("hidden", !multiple);
-
-        updateThumbs();
-
-        modal.classList.remove("hidden");
-        modal.classList.add("flex");
-        document.body.style.overflow = "hidden";
-
-        // Next frame so the transitions run
-        requestAnimationFrame(() => {
-            modal.classList.remove("opacity-0");
-            modal.classList.add("opacity-100");
-            panel.classList.remove("scale-95");
-            panel.classList.add("scale-100");
-        });
-
-        closeButton.focus();
-    }
-
-    function closeModal() {
-        if (modal.classList.contains("hidden")) return;
-
-        modal.classList.remove("opacity-100");
-        modal.classList.add("opacity-0");
-        panel.classList.remove("scale-100");
-        panel.classList.add("scale-95");
-
-        setTimeout(() => {
-            modal.classList.add("hidden");
-            modal.classList.remove("flex");
-            imageEl.src = "";
-            document.body.style.overflow = "";
-            activeProject = null;
-
-            lastFocusedElement?.focus?.();
-        }, 300);
-    }
-
-    // Open: click (or Enter / Space) on a card's image area
-    function openFromGallery(gallery) {
-        const projectIndex = Number(gallery.dataset.projectIndex);
-        const startIndex = Number(gallery.dataset.currentSlide) || 0;
-
-        openModal(projectIndex, startIndex);
-    }
-
-    projectsGrid.addEventListener("click", (event) => {
-        const gallery = event.target.closest(".project-gallery");
-
-        if (gallery) openFromGallery(gallery);
+    grid.addEventListener("click", (e) => {
+        const trigger = e.target.closest("[data-open]");
+        if (trigger) win.open(Number(trigger.dataset.open), trigger.dataset.tab || "overview");
     });
 
-    projectsGrid.addEventListener("keydown", (event) => {
-        const gallery = event.target.closest(".project-gallery");
-
-        // Ignore keys pressed on the inner arrow/dot buttons
-        if (!gallery || event.target !== gallery) return;
-
-        if (event.key === "Enter" || event.key === " ") {
-            event.preventDefault();
-            openFromGallery(gallery);
-        }
-    });
-
-    // Modal controls
-    closeButton.addEventListener("click", closeModal);
-
-    prevButton.addEventListener("click", () => showImage(activeIndex - 1));
-    nextButton.addEventListener("click", () => showImage(activeIndex + 1));
-
-    thumbsEl.addEventListener("click", (event) => {
-        const thumb = event.target.closest(".project-modal-thumb");
-
-        if (thumb) showImage(Number(thumb.dataset.index));
-    });
-
-    // Close when clicking the dark backdrop (outside the panel)
-    modal.addEventListener("click", (event) => {
-        if (event.target === modal) closeModal();
-    });
-
-    // Keyboard: Esc closes, arrows navigate, Tab stays inside the dialog
-    document.addEventListener("keydown", (event) => {
-        if (modal.classList.contains("hidden") || !activeProject) return;
-
-        switch (event.key) {
-            case "Escape":
-                closeModal();
-                break;
-
-            case "ArrowLeft":
-                showImage(activeIndex - 1);
-                break;
-
-            case "ArrowRight":
-                showImage(activeIndex + 1);
-                break;
-
-            case "Tab": {
-                const focusable = modal.querySelectorAll(
-                    "button:not(.hidden)"
-                );
-                const first = focusable[0];
-                const last = focusable[focusable.length - 1];
-
-                if (event.shiftKey && document.activeElement === first) {
-                    event.preventDefault();
-                    last.focus();
-                } else if (!event.shiftKey && document.activeElement === last) {
-                    event.preventDefault();
-                    first.focus();
-                }
-                break;
-            }
-        }
-    });
+    initFilters(grid);
+    initScrollReveal(grid);
 }

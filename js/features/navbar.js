@@ -1,19 +1,10 @@
+import { $, rafThrottle } from "../core/dom.js";
+
+/** Switches the floating nav to its "scrolled" glass state. */
 export function initNavbarScrollEffect() {
-    const navbar = document.getElementById('navbar');
-    if (!navbar) return;
-
-    // Keep the same variables as original (even if not used)
-    let lastScroll = 0;
-
-    window.addEventListener('scroll', () => {
-        const currentScroll = window.pageYOffset;
-
-        if (currentScroll > 50) {
-            navbar.classList.add('scrolled');
-        } else {
-            navbar.classList.remove('scrolled');
-        }
-
-        lastScroll = currentScroll;
-    });
+    const nav = $("#navbar");
+    if (!nav) return;
+    const update = rafThrottle(() => { nav.dataset.state = window.scrollY > 24 ? "scrolled" : "top"; });
+    window.addEventListener("scroll", update, { passive: true });
+    update();
 }
