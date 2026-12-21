@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 480" width="360" height="480">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0b1721"/><stop offset="100%" stop-color="#112636"/></linearGradient></defs>
+  <rect width="360" height="480" fill="url(#bg)"/>
+  <text x="26" y="48" font-family="system-ui,sans-serif" font-weight="700" font-size="20" fill="#eef6fc">Shopping Cart</text>
+  <text x="26" y="66" font-family="monospace" font-size="9" letter-spacing="1.4" fill="#6cc5f0">PREVIEW SLOT</text>
+  <g transform="translate(24,96)">
+    <rect width="312" height="72" rx="14" fill="#132b3d" stroke="#ffffff" stroke-opacity="0.08"/>
+    <rect x="14" y="14" width="44" height="44" rx="10" fill="#0284c7" fill-opacity="0.45"/>
+    <rect x="72" y="22" width="136" height="8" rx="4" fill="#e0f2fe" fill-opacity="0.85"/>
+    <rect x="72" y="38" width="76" height="7" rx="3.5" fill="#38bdf8"/>
+  </g>
+  <g transform="translate(24,180)">
+    <rect width="312" height="72" rx="14" fill="#132b3d" stroke="#ffffff" stroke-opacity="0.08"/>
+    <rect x="14" y="14" width="44" height="44" rx="10" fill="#0284c7" fill-opacity="0.45"/>
+    <rect x="72" y="22" width="154" height="8" rx="4" fill="#e0f2fe" fill-opacity="0.85"/>
+    <rect x="72" y="38" width="64" height="7" rx="3.5" fill="#38bdf8"/>
+  </g>
+  <rect x="24" y="280" width="312" height="104" rx="16" fill="#132b3d" stroke="#38bdf8" stroke-opacity="0.3"/>
+  <text x="44" y="314" font-family="monospace" font-size="10" fill="#93c5fd">ORDER SUMMARY</text>
+  <text x="44" y="352" font-family="system-ui,sans-serif" font-weight="700" font-size="24" fill="#eef6fc">Ready to Checkout</text>
+  <rect x="24" y="402" width="312" height="46" rx="12" fill="#0284c7"/>
+  <text x="180" y="431" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="700" font-size="14" fill="#fff">Place Order</text>
+</svg>

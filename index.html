@@ -1,86 +1,29 @@
-<!DOCTYPE html>
-<html lang="en" class="dark is-booting">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bidhan Nath — Software Engineer, Flutter Developer, Competitive Programmer &amp; AI/ML Enthusiast</title>
-    <meta name="description"
-        content="Inside my developer world: the portfolio of Bidhan Nath, a Flutter developer, competitive programmer and AI/ML enthusiast. Explore Flutter apps, web projects, ML experiments and coding profiles.">
-    <meta name="keywords"
-        content="Bidhan Nath, Flutter Developer, Competitive Programmer, Machine Learning, C++, Python, Dart, Firebase, Mobile App Developer, Bangladesh">
-    <meta name="author" content="Bidhan Nath">
-    <meta name="theme-color" content="#070b14">
-    <meta name="color-scheme" content="dark light">
-
-    <!-- Open Graph / Twitter -->
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Bidhan Nath — Inside my developer world">
-    <meta property="og:description" content="Software Engineer | Flutter Developer | Competitive Programmer | AI/ML Enthusiast. Step into my interactive developer workspace.">
-    <meta property="og:image" content="assets/images/og-image.jpg">
-    <meta name="twitter:card" content="summary_large_image">
-
-    <!-- Apply saved theme before first paint (dark by default) -->
-    <script>
-        try { if (localStorage.getItem('theme') === 'light') document.documentElement.classList.remove('dark'); } catch (e) { }
-    </script>
-
-    <!-- Self-hosted fonts: no third-party requests, no render-blocking CSS from a CDN -->
-    <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="assets/images/profile.webp" as="image" fetchpriority="high">
-
-    <link rel="stylesheet" href="css/base.css">
-    <link rel="stylesheet" href="css/animations.css">
-    <link rel="stylesheet" href="css/sections/navbar.css">
-    <link rel="stylesheet" href="css/sections/hero.css">
-    <link rel="stylesheet" href="css/sections/sections.css">
-    <link rel="stylesheet" href="css/sections/projects.css">
-    <link rel="stylesheet" href="css/sections/skills.css">
-    <link rel="stylesheet" href="css/sections/about.css">
-
-
-
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Bidhan Nath",
-        "jobTitle": "Software Engineer",
-        "alumniOf": "Premier University Chittagong",
-        "email": "mailto:bidhannath2001@gmail.com",
-        "sameAs": [
-            "https://github.com/bidhannath2001",
-            "https://linkedin.com/in/bidhan-nath-399b43239",
-            "https://facebook.com/bidhannath2001",
-            "https://leetcode.com/Bidhan_KN",
-            "https://codeforces.com/profile/-Bidhan-"
-        ]
-    }
-    </script>
-</head>
-
-<body>
-    <a class="skip-link" href="#main">Skip to content</a>
-
-    <!-- Sections are split into partials (sections/*.html) and loaded by js/core/includeLoader.js.
-         If you open this via file://, browsers block fetch(); use a local server (VS Code Live Server, `npx serve`). -->
-    <div data-include="sections/nav.html"></div>
-    <main id="main">
-        <div data-include="sections/hero.html"></div>
-        <div data-include="sections/projects.html"></div>
-        <div data-include="sections/skills.html"></div>
-        <div data-include="sections/competitive.html"></div>
-        <div data-include="sections/research.html"></div>
-        <div data-include="sections/credentials.html"></div>
-        <div data-include="sections/about.html"></div>
-        <div data-include="sections/contact.html"></div>
-    </main>
-    <div data-include="sections/footer.html"></div>
-
-    <noscript><p style="padding:24px;text-align:center">This portfolio needs JavaScript to load its sections. Contact: bidhannath2001@gmail.com</p></noscript>
-
-    <script type="module" src="js/main.js"></script>
-</body>
-
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bidhan Nath | Software Engineer &amp; AI/ML</title>
+    <meta
+      name="description"
+      content="Portfolio of Bidhan Nath, a software engineer working across web, mobile, and applied machine learning. Explore selected projects, technical skills, research, and experience."
+    />
+    <meta property="og:title" content="Bidhan Nath | Software Engineer &amp; AI/ML" />
+    <meta
+      property="og:description"
+      content="Portfolio of Bidhan Nath, a software engineer working across web, mobile, and applied machine learning. Explore selected projects, technical skills, research, and experience."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-[#17130F] text-[#F0E9DD] antialiased selection:bg-[#B09B84]/40 selection:text-[#17130F]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>

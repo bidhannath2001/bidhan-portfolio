@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 480" width="360" height="480">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1b1410"/>
+      <stop offset="100%" stop-color="#2b1e16"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="480" fill="url(#bg)"/>
+  <text x="26" y="48" font-family="system-ui,sans-serif" font-weight="700" font-size="20" fill="#f7eee5">Tasks &amp; Habits</text>
+  <text x="26" y="66" font-family="monospace" font-size="9" letter-spacing="1.4" fill="#d8a27a">PREVIEW SLOT</text>
+  <g transform="translate(24,92)">
+    <rect width="312" height="58" rx="14" fill="#2a2019" stroke="#f97316" stroke-opacity="0.4"/>
+    <rect x="18" y="21" width="16" height="16" rx="4" fill="#f97316"/>
+    <path d="M22 29l3 3 5-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+    <rect x="48" y="20" width="166" height="8" rx="4" fill="#f7eee5" fill-opacity="0.86"/>
+    <rect x="48" y="34" width="96" height="6" rx="3" fill="#c7b5a5" fill-opacity="0.45"/>
+  </g>
+  <g transform="translate(24,162)">
+    <rect width="312" height="58" rx="14" fill="#2a2019" stroke="#ffffff" stroke-opacity="0.08"/>
+    <rect x="18" y="21" width="16" height="16" rx="4" fill="#f97316"/>
+    <path d="M22 29l3 3 5-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+    <rect x="48" y="20" width="142" height="8" rx="4" fill="#f7eee5" fill-opacity="0.86"/>
+    <rect x="48" y="34" width="110" height="6" rx="3" fill="#c7b5a5" fill-opacity="0.45"/>
+  </g>
+  <g transform="translate(24,232)">
+    <rect width="312" height="58" rx="14" fill="#2a2019" stroke="#ffffff" stroke-opacity="0.08"/>
+    <rect x="18" y="21" width="16" height="16" rx="4" fill="none" stroke="#c7b5a5" stroke-width="1.8"/>
+    <rect x="48" y="20" width="188" height="8" rx="4" fill="#f7eee5" fill-opacity="0.65"/>
+    <rect x="48" y="34" width="78" height="6" rx="3" fill="#f97316" fill-opacity="0.7"/>
+  </g>
+  <g transform="translate(24,314)">
+    <text x="2" y="14" font-family="monospace" font-size="10" letter-spacing="1.2" fill="#c7b5a5">HABIT STREAK</text>
+    <rect y="28" width="312" height="106" rx="16" fill="#2a2019" stroke="#ffffff" stroke-opacity="0.08"/>
+    <g transform="translate(20,50)">
+      <rect width="32" height="32" rx="8" fill="#f97316"/>
+      <rect x="40" width="32" height="32" rx="8" fill="#f97316"/>
+      <rect x="80" width="32" height="32" rx="8" fill="#f97316" fill-opacity="0.7"/>
+      <rect x="120" width="32" height="32" rx="8" fill="#f97316"/>
+      <rect x="160" width="32" height="32" rx="8" fill="#f97316"/>
+      <rect x="200" width="32" height="32" rx="8" fill="#3a2d24"/>
+      <rect x="240" width="32" height="32" rx="8" fill="#3a2d24"/>
+    </g>
+    <text x="20" y="114" font-family="system-ui,sans-serif" font-size="12" fill="#d8c8b8">Smart reminders &amp; daily streak</text>
+  </g>
+</svg>

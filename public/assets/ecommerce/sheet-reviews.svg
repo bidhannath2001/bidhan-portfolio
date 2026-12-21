@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 480" width="360" height="480">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0b1721"/><stop offset="100%" stop-color="#112636"/></linearGradient></defs>
+  <rect width="360" height="480" fill="url(#bg)"/>
+  <text x="26" y="48" font-family="system-ui,sans-serif" font-weight="700" font-size="20" fill="#eef6fc">Auth &amp; Reviews</text>
+  <text x="26" y="66" font-family="monospace" font-size="9" letter-spacing="1.4" fill="#6cc5f0">PREVIEW SLOT</text>
+  <rect x="24" y="96" width="312" height="156" rx="16" fill="#132b3d" stroke="#38bdf8" stroke-opacity="0.35"/>
+  <text x="44" y="130" font-family="monospace" font-size="10" fill="#93c5fd">SECURE LOGIN</text>
+  <rect x="44" y="148" width="272" height="34" rx="8" fill="#0d1e2b"/>
+  <rect x="44" y="194" width="272" height="34" rx="8" fill="#0d1e2b"/>
+  <rect x="24" y="274" width="312" height="170" rx="16" fill="#132b3d" stroke="#ffffff" stroke-opacity="0.08"/>
+  <text x="44" y="308" font-family="monospace" font-size="10" fill="#93c5fd">CUSTOMER REVIEWS</text>
+  <text x="44" y="340" font-family="system-ui,sans-serif" font-size="18" fill="#fbbf24">★ ★ ★ ★ ★</text>
+  <rect x="44" y="358" width="240" height="8" rx="4" fill="#e0f2fe" fill-opacity="0.72"/>
+  <rect x="44" y="376" width="192" height="8" rx="4" fill="#e0f2fe" fill-opacity="0.45"/>
+  <rect x="44" y="402" width="112" height="22" rx="11" fill="#0284c7" fill-opacity="0.45"/>
+  <text x="100" y="417" text-anchor="middle" font-family="monospace" font-size="9" fill="#e0f2fe">VERIFIED</text>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 480" width="360" height="480">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1d0d11"/><stop offset="100%" stop-color="#2c141b"/></linearGradient></defs>
+  <rect width="360" height="480" fill="url(#bg)"/>
+  <text x="26" y="48" font-family="system-ui,sans-serif" font-weight="700" font-size="20" fill="#fdf2f4">Salary Processing</text>
+  <text x="26" y="66" font-family="monospace" font-size="9" letter-spacing="1.4" fill="#fb7185">PREVIEW SLOT</text>
+  <rect x="24" y="96" width="312" height="266" rx="18" fill="#2f171e" stroke="#e11d48" stroke-opacity="0.4"/>
+  <text x="44" y="132" font-family="monospace" font-size="10" fill="#fda4af">AUTOMATED PAYSLIP</text>
+  <line x1="44" y1="150" x2="316" y2="150" stroke="#ffffff" stroke-opacity="0.1"/>
+  <g font-family="monospace" font-size="12" fill="#ffe4e6">
+    <text x="44" y="186">Base Salary</text><text x="316" y="186" text-anchor="end">Auto</text>
+    <text x="44" y="222">Allowances</text><text x="316" y="222" text-anchor="end" fill="#fb7185">+ Bonus</text>
+    <text x="44" y="258">Deductions</text><text x="316" y="258" text-anchor="end" fill="#fda4af">- Tax / Leave</text>
+  </g>
+  <line x1="44" y1="282" x2="316" y2="282" stroke="#e11d48" stroke-opacity="0.45"/>
+  <text x="44" y="324" font-family="system-ui,sans-serif" font-weight="700" font-size="22" fill="#fff">Net Payout</text>
+  <text x="316" y="324" text-anchor="end" font-family="monospace" font-weight="700" font-size="18" fill="#fb7185">Calculated</text>
+  <rect x="24" y="388" width="312" height="48" rx="12" fill="#e11d48"/>
+  <text x="180" y="418" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="700" font-size="14" fill="#fff">Generate Payslip</text>
+</svg>

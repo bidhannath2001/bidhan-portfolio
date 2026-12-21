@@ -1,37 +1,60 @@
-# Bidhan Nath — "Inside My Developer World"
+# Bidhan Nath Portfolio
 
-An interactive developer-workspace portfolio built with plain HTML, hand-written CSS and vanilla JavaScript modules (no framework, no build step).
+A responsive portfolio built with React, TypeScript, Vite, Tailwind CSS, and Three.js. It presents selected projects, technical skills, competitive programming, research, education, experience, and contact information.
 
 ## Run locally
-Sections are HTML partials loaded with `fetch`, so serve the folder (opening `index.html` via `file://` won't work):
 
-```
-npx serve .        # or VS Code "Live Server", or: python3 -m http.server
-```
+**Requirements:** Node.js 22.12 or newer and npm.
 
-## Where to edit things
-| What | File |
-| --- | --- |
-| Projects, skills, platforms, timeline, research, social links | `js/data/content.js` |
-| Orbiting hero icons (rings, speed, direction) | `orbit` in `js/data/content.js` |
-| Section markup (hero, about, contact…) | `sections/*.html` |
-| Colours / spacing tokens (dark + light) | `css/base.css` |
-
-Add a paper or thesis in `research.publications` / `research.thesis` (content.js) and the Research section renders it automatically.
-
-## Structure
-```
-css/        base.css (tokens), animations.css, sections/{navbar,hero,sections,projects}.css
-js/core/    includeLoader.js, dom.js (helpers)
-js/data/    content.js, icons.js (self-hosted SVG icons)
-js/features/ parallax, projects (IDE modal), renderSections, particles, theme, navigation …
-assets/     fonts (self-hosted), images (webp versions + original screenshots)
+```bash
+npm install
+npm run dev
 ```
 
-Notes: fonts and icons are self-hosted (no CDN requests); animations respect `prefers-reduced-motion`; on screens ≤720px the hero orbit scales down and the top navigation becomes a menu.
+Open the local URL printed by Vite (normally `http://localhost:3000`).
 
-## Projects section (bento showcase)
-Each project is shown in the format that suits it. In `js/data/content.js` set per project:
-- `device`: `"mobile"` | `"web"` | `"ml"`, `accent`: tile colour, `captions`: optional names for each screenshot.
-- Projects **with** `images` get a gallery tile (mobile → 3D phone coverflow, web → browser window). Projects **without** images get a neobrutalist case-study tile.
-- Screenshots are served from optimised copies in `assets/images/<Project>/opt/*.webp` (same file name, `.webp`). When you add a screenshot, also drop a `.webp` in that `opt/` folder (max width ~720px for phones, ~1400px for web).
+## Project sections
+
+The page content is divided into eight sections. Use these files when editing a specific area:
+
+| Page | Section | Main file |
+| --- | --- | --- |
+| 01 | Home / hero and 3D phone | `src/App.tsx` |
+| 02 | About | `src/components/AboutShowcase.tsx` |
+| 03 | My Work | `src/components/WorkShowcase.tsx` and `src/data/projects.ts` |
+| 04 | Skills | `src/components/SkillsShowcase.tsx` |
+| 05 | Competitive Programming | `src/components/CpShowcase.tsx` |
+| 06 | Research | `src/components/ResearchShowcase.tsx` |
+| 07 | Journey, education, experience, certificates | `src/components/JourneyShowcase.tsx` |
+| 08 | Contact | `src/components/ContactShowcase.tsx` |
+
+Navigation labels and section IDs are in `src/utils/themeGlide.ts` and `src/components/Navbar.tsx`. The eight background colours and text colours are configured in `src/utils/themeGlide.ts`.
+
+## Performance notes
+
+- The Three.js phone is loaded as a separate JavaScript chunk.
+- Lower-page sections are loaded when they approach the viewport.
+- Page images use browser-native lazy loading and asynchronous decoding.
+- The 3D phone reduces pixel ratio, shadows, environment rendering, and frame rate on lower-power devices.
+- The 3D animation pauses while the phone is outside the viewport or the browser tab is hidden.
+- Reduced-motion preferences are respected.
+
+## CV link
+
+The **Download CV** button opens the Google Docs CV in a new tab. Set the document's sharing permission to **Anyone with the link: Viewer** for public access.
+
+## Checks
+
+```bash
+npm run lint
+npm test
+npm run build
+```
+
+## Latest interface updates
+
+- Added a brief BKN opening splash screen (automatically skipped when reduced motion is enabled).
+- Reordered the About section to place the introduction before the portrait.
+- Reduced the footprint of the social profile cards in Contact.
+- Added compact social profile links below the hero action buttons.
+- Expanded project cards now scroll into a consistent position below the fixed navigation bar.
