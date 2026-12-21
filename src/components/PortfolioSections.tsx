@@ -60,7 +60,7 @@ function DeferredPage({ id, label, theme, renderContent }: DeferredPageProps) {
       ref={sectionRef}
       id={id}
       aria-label={label}
-      className="glide-transition flex min-h-[calc(100vh-1rem)] scroll-mt-16 items-center border-t py-16 sm:py-20"
+      className={`glide-transition flex scroll-mt-16 items-center border-t ${id === 'skills' ? 'min-h-0 py-10 sm:min-h-[calc(100vh-1rem)] sm:py-20' : 'min-h-[calc(100vh-1rem)] py-16 sm:py-20'}`}
       style={{ borderColor: theme.borderHex }}
     >
       {shouldRender ? (

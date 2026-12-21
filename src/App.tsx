@@ -145,7 +145,7 @@ export default function App() {
 
           <div className="mx-auto grid w-full max-w-[1320px] grid-cols-1 items-center gap-6 px-6 py-10 sm:px-8 lg:grid-cols-12 lg:gap-4 lg:py-6">
             {/* LEFT SIDE — exact requested elements only */}
-            <div className="relative z-10 lg:col-span-6 lg:pr-6">
+            <div className="relative z-10 text-center lg:col-span-6 lg:pr-6 lg:text-left">
               <p
                 className="glide-transition inline-flex items-center gap-2.5 font-mono text-xs font-medium tracking-[0.14em] sm:text-[13px]"
                 style={{ color: activeTheme.mutedTextHex }}
@@ -154,7 +154,7 @@ export default function App() {
                   aria-hidden="true"
                   className="h-[1.5px] w-7 rounded-full bg-gradient-to-r from-[#F0E9DD] via-[#B09B84] to-[#625044]"
                 />
-                SOFTWARE ENGINEER \ AI ML ENTHUSIAST
+                THINK . BUILD . LEARN
                 <span
                   aria-hidden="true"
                   className="h-[1.5px] w-7 rounded-full bg-gradient-to-r from-[#F0E9DD] via-[#B09B84] to-[#625044]"
@@ -173,14 +173,14 @@ export default function App() {
                 className="glide-transition mt-4 text-lg font-medium sm:text-xl"
                 style={{ color: activeTheme.isLight ? '#403126' : '#D6C6AF' }}
               >
-                Software Engineer <span className="opacity-55">·</span> AI &amp; Machine Learning
+                Software Engineer <span className="opacity-55">·</span> AI ML Enthusiast
               </p>
 
-              <div className="mt-9 flex flex-wrap items-center gap-4">
+              <div className="mt-9 flex flex-nowrap items-center justify-center gap-3 sm:gap-4 lg:justify-start">
                 <button
                   type="button"
                   onClick={() => scrollToSection('work')}
-                  className="inline-flex items-center gap-2 rounded-lg bg-[#F0E9DD] px-6 py-3 text-sm font-semibold text-[#17130F] shadow-[0_10px_28px_rgba(23,19,15,0.48)] transition-all hover:bg-[#D6C6AF] hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-[#F0E9DD]"
+                  className="inline-flex items-center gap-2 whitespace-nowrap rounded-lg bg-[#F0E9DD] px-4 py-3 text-[13px] font-semibold text-[#17130F] shadow-[0_10px_28px_rgba(23,19,15,0.48)] transition-all hover:bg-[#D6C6AF] hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-[#F0E9DD] sm:px-6 sm:text-sm"
                 >
                   Explore My Work
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -191,7 +191,7 @@ export default function App() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Open CV in Google Docs in a new tab"
-                  className="glide-transition inline-flex items-center gap-2 rounded-lg border border-[#B09B84]/38 bg-[#282019]/75 px-6 py-3 text-sm font-semibold text-[#F0E9DD] backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:border-[#F0E9DD]/60 hover:bg-[#403126]/80 focus-visible:outline-2 focus-visible:outline-[#F0E9DD]"
+                  className="glide-transition inline-flex items-center gap-2 whitespace-nowrap rounded-lg border border-[#B09B84]/38 bg-[#282019]/75 px-4 py-3 text-[13px] font-semibold text-[#F0E9DD] backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:border-[#F0E9DD]/60 hover:bg-[#403126]/80 focus-visible:outline-2 focus-visible:outline-[#F0E9DD] sm:px-6 sm:text-sm"
                 >
                   <Download className="h-4 w-4 text-[#D6C6AF]" aria-hidden="true" />
                   Download CV
@@ -199,7 +199,7 @@ export default function App() {
               </div>
 
               {/* SOCIAL LINKS — quick profile access below the primary actions. */}
-              <div className="mt-5 flex flex-wrap items-center gap-3" aria-label="Social profiles">
+              <div className="mt-5 flex flex-wrap items-center justify-center gap-3 lg:justify-start" aria-label="Social profiles">
                 <a href="https://github.com/bidhannath2001" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="hero-social-link"><Github aria-hidden="true" /></a>
                 <a href="https://linkedin.com/in/bidhan-nath-399b43239" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="hero-social-link"><Linkedin aria-hidden="true" /></a>
                 <a href="https://www.facebook.com/bidhannath2001" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="hero-social-link"><Facebook aria-hidden="true" /></a>

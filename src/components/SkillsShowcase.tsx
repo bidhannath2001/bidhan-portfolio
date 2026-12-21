@@ -321,7 +321,7 @@ function SkillMarqueeRow({
 
   return (
     <div
-      className="relative overflow-hidden py-3"
+      className="relative overflow-hidden py-2 sm:py-3"
       style={{
         WebkitMaskImage:
           'linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%)',
@@ -330,7 +330,7 @@ function SkillMarqueeRow({
       }}
     >
       <div
-        className={`flex w-max items-center gap-5 ${
+       className={`flex w-max items-center gap-3 sm:gap-5 ${
           direction === 'ltr' ? 'skills-marquee-ltr' : 'skills-marquee-rtl'
         }`}
       >
@@ -341,9 +341,9 @@ function SkillMarqueeRow({
             onClick={() => onSelect(skill)}
             aria-label={skill.name}
             title={skill.name}
-            className="group flex h-24 min-w-[104px] shrink-0 cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border border-[#F0E9DD]/18 bg-[#221a15]/75 px-4 py-3 shadow-[0_14px_30px_-14px_rgba(12,9,7,0.58)] backdrop-blur-sm transition-all duration-300 hover:-translate-y-1.5 hover:scale-105 hover:border-[#F0E9DD]/45 hover:bg-[#2c221b]/90 focus-visible:outline-2 focus-visible:outline-[#F0E9DD] sm:h-28 sm:min-w-[124px] sm:px-5"
+            className="group flex h-[76px] min-w-[84px] shrink-0 cursor-pointer flex-col items-center justify-center gap-1.5 rounded-2xl border border-[#F0E9DD]/18 bg-[#221a15]/75 px-3 py-2 shadow-[0_14px_30px_-14px_rgba(12,9,7,0.58)] backdrop-blur-sm transition-all duration-300 hover:-translate-y-1.5 hover:scale-105 hover:border-[#F0E9DD]/45 hover:bg-[#2c221b]/90 focus-visible:outline-2 focus-visible:outline-[#F0E9DD] sm:h-28 sm:min-w-[124px] sm:gap-2 sm:px-5 sm:py-3"
           >
-            <div className="h-11 w-11 transition-transform duration-300 group-hover:scale-110 sm:h-12 sm:w-12">
+            <div className="h-8 w-8 transition-transform duration-300 group-hover:scale-110 sm:h-12 sm:w-12">
               {skill.logo}
             </div>
             <span className="whitespace-nowrap font-mono text-[10px] font-medium tracking-[0.04em] text-[#F0E9DD]/90">
@@ -377,7 +377,7 @@ export function SkillsShowcase({ theme }: SkillsShowcaseProps) {
         SKILLS
       </h2>
 
-      <div className="mt-10 space-y-6 sm:mt-14 sm:space-y-8">
+      <div className="mt-6 space-y-1 sm:mt-14 sm:space-y-8">
         {/* Part 1: Left → Right continuous marquee */}
         <SkillMarqueeRow items={ROW_LTR} direction="ltr" onSelect={setSelected} />
 

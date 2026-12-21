@@ -233,7 +233,7 @@ export function WorkShowcase({ theme }: WorkShowcaseProps) {
                   closeLabel={`Close ${project.title}`}
                   open={isOpen}
                   onOpenChange={(next) => setOpenId(next ? project.id : null)}
-                  height={isOpen ? '470px' : '380px'}
+                  height={isOpen ? '600px' : '380px'}
                   sheets={project.sheets}
                 />
               </div>
@@ -265,7 +265,7 @@ export function WorkShowcase({ theme }: WorkShowcaseProps) {
                 </div>
 
                 <p
-                  className="glide-transition mt-3.5 text-[14.5px] leading-[1.68]"
+                 className="glide-transition mt-3.5 text-justify text-[14.5px] leading-[1.68] hyphens-auto"
                   style={{ color: theme.textHex }}
                 >
                   {project.description}

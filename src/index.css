@@ -37,6 +37,7 @@
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
@@ -47,6 +48,7 @@
   0% {
     transform: translateX(-50%);
   }
+
   100% {
     transform: translateX(0%);
   }
@@ -56,6 +58,7 @@
   0% {
     transform: translateX(0%);
   }
+
   100% {
     transform: translateX(-50%);
   }
@@ -79,6 +82,7 @@
     opacity: 0;
     transform: scale(0.9) translateY(8px);
   }
+
   100% {
     opacity: 1;
     transform: scale(1) translateY(0);
@@ -93,9 +97,11 @@
   html {
     scroll-behavior: auto;
   }
+
   .glide-transition {
     transition: none !important;
   }
+
   .skills-marquee-ltr,
   .skills-marquee-rtl,
   .skill-popup-card {
@@ -147,12 +153,22 @@
 }
 
 @keyframes splashMarkIn {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes splashFadeOut {
-  to { opacity: 0; visibility: hidden; }
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
 }
 
 .hero-social-link {
@@ -168,14 +184,41 @@
   transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
 }
 
-.hero-social-link svg { width: 16px; height: 16px; }
-.hero-social-link--text { font-family: var(--font-mono); font-size: 10px; font-weight: 700; }
-.hero-social-link:hover { color: #17130F; background: #F0E9DD; border-color: #F0E9DD; transform: translateY(-2px); }
-.hero-social-link:focus-visible { outline: 2px solid #F0E9DD; outline-offset: 3px; }
+.hero-social-link svg {
+  width: 16px;
+  height: 16px;
+}
+
+.hero-social-link--text {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.hero-social-link:hover {
+  color: #17130F;
+  background: #F0E9DD;
+  border-color: #F0E9DD;
+  transform: translateY(-2px);
+}
+
+.hero-social-link:focus-visible {
+  outline: 2px solid #F0E9DD;
+  outline-offset: 3px;
+}
 
 @media (prefers-reduced-motion: reduce) {
+
   .portfolio-splash,
-  .portfolio-splash__content { animation: none !important; }
-  .portfolio-splash { display: none; }
-  .hero-social-link { transition: none; }
+  .portfolio-splash__content {
+    animation: none !important;
+  }
+
+  .portfolio-splash {
+    display: none;
+  }
+
+  .hero-social-link {
+    transition: none;
+  }
 }
